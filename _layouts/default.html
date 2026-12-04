@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#07111f">
     <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-    <meta name="description" content="{{ site.description }}">
+    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
     <meta name="author" content="{{ site.data.profile.name }}">
     <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ site.title }}">
-    <meta property="og:description" content="{{ site.description }}">
+    <meta property="og:title" content="{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}">
+    <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:image" content="{{ '/img/profile.jpg' | absolute_url }}">
+    <meta property="og:image" content="{% if page.image %}{{ page.image | absolute_url }}{% else %}{{ '/img/profile.jpg' | absolute_url }}{% endif %}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2307111f%22/><text x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2252%22 font-family=%22Arial%22 fill=%22%23ff6b4a%22>AY</text></svg>">
     <script>document.documentElement.classList.add('js');</script>
@@ -35,17 +35,20 @@
     <div class="scroll-progress" aria-hidden="true"></div>
     <header class="site-header" data-header>
       <div class="shell site-header__inner">
-        <a class="brand" href="#home" aria-label="{{ site.data.profile.name }}, home">
+        <a class="brand" href="{{ '/' | relative_url }}#home" aria-label="{{ site.data.profile.name }}, home">
           <span class="brand__mark">AY</span><span class="brand__name">Assa Yeroslaviz</span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">Toggle menu</span></button>
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#expertise">Expertise</a>
-          <a href="#publications">Research</a>
-          <a href="#beyond">Beyond data</a>
-          <a href="{{ '/blog/' | relative_url }}">Blog</a>
-          <a class="nav-contact" href="#contact">Contact</a>
+          <a href="{{ '/' | relative_url }}#about">About</a>
+          <a href="{{ '/' | relative_url }}#expertise">Expertise</a>
+          <a href="{{ '/' | relative_url }}#publications">Research</a>
+          <a href="{{ '/' | relative_url }}#beyond">Beyond data</a>
+          {% comment %}
+          Blog stays available at /blog/ but is intentionally hidden from the main menu.
+          <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} class="is-active" aria-current="page"{% endif %}>Blog</a>
+          {% endcomment %}
+          <a class="nav-contact" href="{{ '/' | relative_url }}#contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -56,7 +59,7 @@
       <div class="shell site-footer__inner">
         <p>© <span data-year-now></span> {{ site.data.profile.name }}</p>
         <p>Designed for clarity. Built with Jekyll &amp; GitHub Pages.</p>
-        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+        <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
     <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>

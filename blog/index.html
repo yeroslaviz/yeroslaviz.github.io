@@ -1,35 +1,42 @@
 ---
 layout: default
 title: Blog
+description: "Notes on bioinformatics, reproducible research, scientific collaboration, and the interests that keep me curious."
 permalink: /blog/
 ---
 
-<main id="main-content" class="section section--light">
-  <div class="shell">
-    <p class="kicker">Writing</p>
-    <h1>Blog</h1>
-
-    <div class="blog-list">
-      {% for post in site.posts %}
-      <article class="blog-entry">
-        <p>{{ post.date | date: "%B %-d, %Y" }}</p>
-
-        <h2>
-          <a href="{{ post.url | relative_url }}">
-            {{ post.title | default: post.description }}
-          </a>
-        </h2>
-
-        <p>
-          {{ post.description | default: post.excerpt | strip_html | truncate: 180 }}
-        </p>
-      </article>
-      {% if post.image %}
-      <a href="{{ post.url | relative_url }}">
-        <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}" loading="lazy">
-      </a>
-      {% endif %}
-      {% endfor %}
+<main id="main-content" class="blog-page">
+  <section class="blog-hero" aria-labelledby="blog-title">
+    <div class="shell reveal">
+      <p class="eyebrow"><span></span>Ideas, methods &amp; observations</p>
+      <h1 id="blog-title">Notes from the space between <em>biology and data.</em></h1>
+      <p>Writing about bioinformatics, reproducible research, scientific collaboration, and the interests that keep me curious.</p>
     </div>
-  </div>
+  </section>
+
+  <section class="section section--paper" aria-label="Blog posts">
+    <div class="shell">
+      {% if site.posts.size > 0 %}
+      <div class="blog-grid">
+        {% for post in site.posts %}
+        <article class="blog-card reveal" data-delay="{{ forloop.index0 | times: 70 }}">
+          {% if post.image %}
+          <a class="blog-card__image" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+            <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+          </a>
+          {% endif %}
+          <div class="blog-card__content">
+            <p class="blog-card__meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.tags %} · {{ post.tags | first }}{% endif %}</p>
+            <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+            <p>{{ post.description | default: post.excerpt | strip_html | truncate: 180 }}</p>
+            <a class="blog-card__link" href="{{ post.url | relative_url }}">Read article</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="blog-empty">The first article is on its way.</p>
+      {% endif %}
+    </div>
+  </section>
 </main>

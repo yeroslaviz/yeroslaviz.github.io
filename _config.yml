@@ -5,7 +5,7 @@ baseurl: ""
 lang: en
 
 markdown: kramdown
-permalink: pretty
+permalink: /blog/:year/:month/:day/:title/
 
 exclude:
   - README.md
