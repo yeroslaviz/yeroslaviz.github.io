@@ -1,0 +1,33 @@
+name: "Assa Yeroslaviz, PhD"
+title: "Senior Scientist & Core Bioinformatician"
+role: "Senior Scientist · Core Bioinformatics"
+location: "Martinsried, Germany"
+email: "yeroslaviz@biochem.mpg.de"
+
+intro: >-
+  I turn complex genomics, transcriptomics, proteomics, and multi-omics data into clear,
+  reproducible biological insight at the Max Planck Institute of Biochemistry.
+
+focus:
+  - "NGS analysis"
+  - "Multi-omics"
+  - "Reproducible workflows"
+
+about:
+  - >-
+    I am a senior scientist and core bioinformatician at the Max Planck Institute of
+    Biochemistry, working closely with experimental researchers to make complex data useful.
+    My work connects experimental design, statistical analysis, biological interpretation,
+    and clear communication.
+  - >-
+    My experience spans bulk and single-cell RNA sequencing, genomics, epigenomics,
+    proteomics, sequence analysis, and integrative approaches. I enjoy building robust
+    workflows, teaching practical bioinformatics, and helping collaborative projects move
+    from an interesting question to a defensible result.
+
+links:
+  github: "https://github.com/yeroslaviz"
+  scholar: "https://scholar.google.com/citations?user=KzGEMogAAAAJ&hl=en"
+  orcid: "https://orcid.org/0000-0001-9638-4026"
+  mpi: "https://www.biochem.mpg.de/bioinformatics"
+  publications: "https://www.biochem.mpg.de/publication-search/8449379?person=%2Fpersons%2Fresource%2Fpersons141286"

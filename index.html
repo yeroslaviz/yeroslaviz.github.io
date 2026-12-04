@@ -1,3 +1,182 @@
 ---
 layout: default
 ---
+
+{% assign profile = site.data.profile %}
+
+<main id="main-content">
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="hero__mesh" aria-hidden="true"></div>
+    <div class="shell hero__layout">
+      <div class="hero__copy reveal">
+        <p class="eyebrow"><span></span>{{ profile.role }} · {{ profile.location }}</p>
+        <h1 id="hero-title">Biology generates the questions.<br><em>Data reveals the story.</em></h1>
+        <p class="hero__lede">{{ profile.intro }}</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#expertise">Explore my work</a>
+          <a class="button button--quiet" href="#publications">Selected publications</a>
+        </div>
+        <ul class="hero__signals" aria-label="Areas of focus">
+          {% for item in profile.focus %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="hero__visual reveal" data-delay="150" aria-label="Portrait of {{ profile.name }} over an abstract biological data visualization">
+        <div class="data-orbit" aria-hidden="true">
+          <svg viewBox="0 0 640 640" role="img">
+            <defs>
+              <linearGradient id="orbit-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#50d5ff"/>
+                <stop offset="1" stop-color="#ff6b4a"/>
+              </linearGradient>
+              <filter id="soft-glow">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g class="orbit-lines" fill="none" stroke="url(#orbit-gradient)" stroke-width="1.5">
+              <path d="M77 298C151 112 381 52 548 179S593 498 408 570 74 478 77 298Z"/>
+              <path d="M143 133C289 40 501 144 529 327S374 609 211 520 45 226 143 133Z"/>
+              <path d="M71 416C166 274 293 200 489 196"/>
+              <path d="M154 515C256 391 362 289 559 293"/>
+            </g>
+            <g class="orbit-points" fill="#50d5ff" filter="url(#soft-glow)">
+              <circle cx="77" cy="298" r="7"/><circle cx="143" cy="133" r="5"/>
+              <circle cx="489" cy="196" r="8"/><circle cx="529" cy="327" r="6"/>
+              <circle cx="408" cy="570" r="7"/><circle cx="154" cy="515" r="5"/>
+              <circle cx="559" cy="293" r="4"/><circle cx="211" cy="520" r="4"/>
+            </g>
+          </svg>
+        </div>
+        <figure class="portrait-card">
+          <img src="{{ '/img/profile.jpg' | relative_url }}" alt="{{ profile.name }} outdoors with mountains in the background" width="425" height="319">
+          <figcaption>
+            <span class="portrait-card__status" aria-hidden="true"></span>
+            <span><strong>{{ profile.name }}</strong>{{ profile.title }}</span>
+          </figcaption>
+        </figure>
+        <div class="sequence-card sequence-card--one" aria-hidden="true"><span>ATCG</span><span>GCTA</span></div>
+        <div class="sequence-card sequence-card--two" aria-hidden="true"><span>01</span><span>∞</span></div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to about section"><span></span>Discover</a>
+  </section>
+
+  <section class="section section--light" id="about" aria-labelledby="about-title">
+    <div class="shell about-grid">
+      <div class="section-intro reveal">
+        <p class="kicker">About</p>
+        <h2 id="about-title">At the meeting point of <em>biology, computation, and collaboration.</em></h2>
+      </div>
+      <div class="about-copy reveal" data-delay="100">
+        {% for paragraph in profile.about %}<p>{{ paragraph }}</p>{% endfor %}
+        <div class="text-links">
+          <a href="{{ profile.links.mpi }}" rel="noopener" target="_blank">Max Planck profile <span aria-hidden="true">↗</span></a>
+          <a href="{{ profile.links.orcid }}" rel="noopener" target="_blank">ORCID <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink expertise" id="expertise" aria-labelledby="expertise-title">
+    <div class="shell">
+      <div class="section-heading reveal">
+        <div>
+          <p class="kicker kicker--bright">Expertise</p>
+          <h2 id="expertise-title">From raw signal to <em>biological meaning.</em></h2>
+        </div>
+        <p>I support research from experimental design through analysis, interpretation, and publication-ready data.</p>
+      </div>
+      <div class="expertise-grid">
+        {% for item in site.data.expertise %}
+        <article class="expertise-card reveal" data-delay="{{ forloop.index0 | times: 70 }}">
+          <span class="expertise-card__index">0{{ forloop.index }}</span>
+          <div class="expertise-card__icon" aria-hidden="true">{{ item.symbol }}</div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          <ul>{% for skill in item.skills %}<li>{{ skill }}</li>{% endfor %}</ul>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="process-line reveal" aria-label="Analysis process">
+        <span>Design</span><i></i><span>Analyse</span><i></i><span>Interpret</span><i></i><span>Communicate</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="publications" aria-labelledby="publications-title">
+    <div class="shell">
+      <div class="section-heading section-heading--dark reveal">
+        <div>
+          <p class="kicker">Research</p>
+          <h2 id="publications-title">Selected <em>publications.</em></h2>
+        </div>
+        <p>Recent collaborative work spanning cell biology, single-cell methods, genomics, and multi-omics.</p>
+      </div>
+      <div class="publication-toolbar reveal" role="group" aria-label="Filter publications by year">
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="2026" aria-pressed="false">2026</button>
+        <button class="filter" type="button" data-filter="2025" aria-pressed="false">2025</button>
+        <button class="filter" type="button" data-filter="earlier" aria-pressed="false">Earlier</button>
+      </div>
+      <div class="publication-list" aria-live="polite">
+        {% for publication in site.data.publications %}
+        <article class="publication reveal" data-year="{{ publication.year }}">
+          <div class="publication__meta"><span>{{ publication.year }}</span><span>{{ publication.venue }}</span></div>
+          <h3><a href="{{ publication.url }}" target="_blank" rel="noopener">{{ publication.title }}</a></h3>
+          <p>{{ publication.authors }}</p>
+          <a class="publication__link" href="{{ publication.url }}" target="_blank" rel="noopener" aria-label="Open {{ publication.title }}">View paper <span aria-hidden="true">↗</span></a>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="all-research reveal">
+        <p>Looking for the complete record?</p>
+        <div class="text-links">
+          <a href="{{ profile.links.scholar }}" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
+          <a href="{{ profile.links.publications }}" target="_blank" rel="noopener">MPI publication list <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light" id="beyond" aria-labelledby="beyond-title">
+    <div class="shell">
+      <div class="section-intro section-intro--wide reveal">
+        <p class="kicker">Beyond the data</p>
+        <h2 id="beyond-title">Curiosity does not stop <em>at the terminal.</em></h2>
+      </div>
+      <div class="beyond-grid">
+        <article class="beyond-card beyond-card--large reveal">
+          <img src="{{ '/img/portfolio/flower.jpg' | relative_url }}" alt="Close-up nature photography by Assa Yeroslaviz" loading="lazy">
+          <div><p>Photography</p><h3>Looking closely changes what you see.</h3></div>
+        </article>
+        <article class="beyond-card reveal" data-delay="100">
+          <img src="{{ '/img/portfolio/Bouldern.png' | relative_url }}" alt="Indoor bouldering wall" loading="lazy">
+          <div><p>Bouldering</p><h3>Complex problems, one move at a time.</h3></div>
+        </article>
+        <article class="beyond-note reveal" data-delay="180">
+          <p class="beyond-note__mark">“</p>
+          <blockquote>Good analysis begins with curiosity—and gets better through conversation.</blockquote>
+          <span>Working principle</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact__glow" aria-hidden="true"></div>
+    <div class="shell contact__inner reveal">
+      <p class="kicker kicker--bright">Let’s connect</p>
+      <h2 id="contact-title">Have a biological question<br><em>hidden in complex data?</em></h2>
+      <a class="button button--primary button--large" href="mailto:{{ profile.email }}">Start a conversation</a>
+      <div class="contact__links">
+        <a href="{{ profile.links.github }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="{{ profile.links.scholar }}" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="{{ profile.links.orcid }}" target="_blank" rel="noopener">ORCID</a>
+        <a href="{{ profile.links.mpi }}" target="_blank" rel="noopener">MPIB</a>
+      </div>
+    </div>
+  </section>
+</main>

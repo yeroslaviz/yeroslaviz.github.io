@@ -1,0 +1,31 @@
+- title: "Transcriptomics"
+  symbol: "RNA"
+  description: "Extracting interpretable biology from expression data across experiments, tissues, and cells."
+  skills:
+    - "Bulk & single-cell RNA-seq"
+    - "Differential expression"
+    - "Alternative splicing"
+
+- title: "Genomics & epigenomics"
+  symbol: "DNA"
+  description: "From reads and variants to genome-scale patterns with careful quality control at every step."
+  skills:
+    - "WGS & de novo assembly"
+    - "ChIP-seq & methylation"
+    - "Comparative genomics"
+
+- title: "Proteomics & multi-omics"
+  symbol: "MS"
+  description: "Bringing molecular layers together to reveal mechanisms that one data type cannot show alone."
+  skills:
+    - "Quantitative proteomics"
+    - "Proteogenomics"
+    - "Pathway analysis"
+
+- title: "Methods & collaboration"
+  symbol: "R∕P"
+  description: "Creating analyses that are transparent, reusable, and understandable to the whole research team."
+  skills:
+    - "Experimental design"
+    - "Workflow automation"
+    - "Training & consulting"

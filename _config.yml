@@ -1,54 +1,17 @@
-# Site settings
-title: Assa Yeroslaviz, PhD
-email: yeroslaviz@biochem.mpg.de
-url: http://yeroslaviz.github.io/
-description: "Write an awesome description for your new site here. You can edit this line in _config.yml. It will appear in your document head meta (for Google search results) and in your feed.xml site description."
-meta_author: LastName FirstName
+title: "Assa Yeroslaviz, PhD"
+description: "Senior scientist and bioinformatician turning complex omics data into clear biological insight."
+url: "https://yeroslaviz.github.io"
+baseurl: ""
+lang: en
 
-# Google webmaster tools
-google_verify:
-
-# Google services https://desiredpersona.com/google-analytics-jekyll/
-google_analytics: UA-78110415-1
-
-# https://ssl.bing.com/webmaster/configure/verify/ownership Option 2 content= goes here
-bing_verify:
-
-# Color settings (hex-codes without the leading hash-tag)
-color:
-  primary: 18bc9c #80B3FF
-  primary-rgb: "24,288,156" #"128,179,255"
-  secondary: 2c3e50 #FD6E8A
-  secondary-dark: 233140 #A2122F
-
-# Footer settings
-footer:
-  name:  <a href="http://jules32.github.io">Julia Stewart Lowndes</a>
-  copyright: Julia Stewart Lowndes, <a href="http://startbootstrap.com">Freelancer theme</a> 
-  location: Location
-  social: 
-  credits: Credits
-
-# Social networks usernames (many more available: google-plus, flickr, dribbble, pinterest, instagram, tumblr, linkedin, etc.)
-social:
-  - title: twitter
-    url: http://twitter.com/AssaYerosalviz
-  - title: github
-    url: http://github.com/yeroslaviz
-  - title: google
-    url: https://scholar.google.com/citations?user=KzGEMogAAAAJ&hl=en
-
-# Postal address (add as many lines as necessary)
-address:
-  - line: Max-Planck-Institute for Biochemistry
-  - line: Martinsried, Germany
-
-# Credits content
-credits: 'Freelancer is a free to use, open source Bootstrap theme created by <a href="http://startbootstrap.com">Start Bootstrap</a>.'
-
-# Build settings
 markdown: kramdown
 permalink: pretty
 
-
-# image hover: https://github.com/robwierzbowski/jekyll-picture-tag
+exclude:
+  - README.md
+  - LICENCE
+  - yeroslaviz.github.io.Rproj
+  - first_blog.qmd
+  - first_blog_files
+  - node_modules
+  - vendor

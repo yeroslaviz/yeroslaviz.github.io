@@ -1,23 +1,63 @@
-<!DOCTYPE html>
-<html>
-    {% include head.html %}
-    
-    {% if jekyll.environment == 'production' %}
-    {% include analytics.html %}
-    {% endif %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07111f">
+    <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{{ site.description }}">
+    <meta name="author" content="{{ site.data.profile.name }}">
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ site.title }}">
+    <meta property="og:description" content="{{ site.description }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ '/img/profile.jpg' | absolute_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2307111f%22/><text x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2252%22 font-family=%22Arial%22 fill=%22%23ff6b4a%22>AY</text></svg>">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "{{ site.data.profile.name }}",
+      "jobTitle": "{{ site.data.profile.title }}",
+      "url": "{{ site.url }}",
+      "image": "{{ '/img/profile.jpg' | absolute_url }}",
+      "affiliation": {"@type": "Organization", "name": "Max Planck Institute of Biochemistry"},
+      "sameAs": ["{{ site.data.profile.links.github }}", "{{ site.data.profile.links.orcid }}", "{{ site.data.profile.links.scholar }}"]
+    }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <header class="site-header" data-header>
+      <div class="shell site-header__inner">
+        <a class="brand" href="#home" aria-label="{{ site.data.profile.name }}, home">
+          <span class="brand__mark">AY</span><span class="brand__name">Assa Yeroslaviz</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">Toggle menu</span></button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#publications">Research</a>
+          <a href="#beyond">Beyond data</a>
+          <a class="nav-contact" href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
 
-    <body id="page-top" class="index">
-    {% include nav.html %}
-    {% include header.html %}
-    {% include about.html %}
-    {% include portfolio_grid.html %}
-    {% include blogs_talks.html %}
-    {% include publications.html %}
+    {{ content }}
 
-
-
-    {% include footer.html %}
-    {% include modals.html %}
-    {% include js.html %}
-    </body>
+    <footer class="site-footer">
+      <div class="shell site-footer__inner">
+        <p>© <span data-year-now></span> {{ site.data.profile.name }}</p>
+        <p>Designed for clarity. Built with Jekyll &amp; GitHub Pages.</p>
+        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+    <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  </body>
 </html>
