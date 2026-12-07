@@ -5,6 +5,12 @@
   url: "https://doi.org/10.1126/science.adx7367"
 
 - year: 2026
+  venue: "bioRxiv"
+  title: "Autoinducer-2 functions as both a quorum sensing and metabolic signal in Escherichia coli"
+  authors: "Godrie N, Chen X, Näpflin N, Malfertheiner L, Yeroslaviz A, et al."
+  url: "https://doi.org/10.64898/2026.06.09.730415"
+
+- year: 2026
   venue: "Cell Reports"
   title: "IL4i1 activity generates oncometabolites that rescue neuroblastoma cells from oxidative death"
   authors: "Guyot C, van de Velde LA, Kainacher L, Ruoff J, Bici A, Yeroslaviz A, et al."
@@ -39,3 +45,63 @@
   title: "β1 integrin signaling governs necroptosis via the chromatin-remodeling factor CHD4"
   authors: "Sun Z, Cernilogar FM, Horvatic H, Yeroslaviz A, et al."
   url: "https://www.cell.com/cell-reports/fulltext/S2211-1247(23)01334-7"
+
+- year: 2020
+  venue: "Journal of the American Society of Nephrology"
+  title: "The Integrated RNA Landscape of Renal Preconditioning against Ischemia-Reperfusion Injury"
+  authors: "Johnsen M, Kubacki T, Yeroslaviz A, Späth MR, Mörsdorf J, et al."
+  url: "https://doi.org/10.1681/ASN.2019050534"
+
+- year: 2019
+  venue: "Blood Advances"
+  title: "STAT3β is a tumor suppressor in acute myeloid leukemia"
+  authors: "Aigner P, Mizutani T, Horvath J, Eder T, Heber S, Yeroslaviz A, et al."
+  url: "https://doi.org/10.1182/bloodadvances.2018026385"
+
+- year: 2019
+  venue: "PLOS Genetics"
+  title: "Mitochondrial fusion is required for regulation of mitochondrial DNA replication"
+  authors: "Silva Ramos E, Motori E, Brüser C, Kühl I, Yeroslaviz A, et al."
+  url: "https://doi.org/10.1371/journal.pgen.1008085"
+
+- year: 2018
+  venue: "eLife"
+  title: "A transcriptomics resource reveals a transcriptional transition during ordered sarcomere morphogenesis in flight muscle"
+  authors: "Spletter ML, Barz C, Yeroslaviz A, Zhang X, Lemke SB, et al."
+  url: "https://doi.org/10.7554/eLife.34058"
+
+- year: 2018
+  venue: "BMC Genomics"
+  title: "The complete and fully assembled genome sequence of Aeromonas salmonicida subsp. pectinolytica and its comparative analysis with other Aeromonas species: investigation of the mobilome in environmental and pathogenic strains"
+  authors: "Pfeiffer F, Zamora-Lagos MA, Blettinger M, Yeroslaviz A, Dahl A, et al."
+  url: "https://doi.org/10.1186/s12864-017-4301-6"
+
+- year: 2018
+  venue: "SSRN Electronic Journal"
+  title: "Compromised Mitochondrial Protein Import Acts as a Signal for UPRmt"
+  authors: "Rolland SG, Schneid S, Schwarz M, Rackles E, Fischer C, Haeussler S, Regmi S, Yeroslaviz A, et al."
+  url: "https://doi.org/10.2139/ssrn.3209462"
+
+- year: 2016
+  venue: "Cell Reports"
+  title: "Vav Proteins Are Key Regulators of Card9 Signaling for Innate Antifungal Immunity"
+  authors: "Roth S, Bergmann H, Jaeger M, Yeroslaviz A, Neumann K, et al."
+  url: "https://doi.org/10.1016/j.celrep.2016.11.018"
+
+- year: 2016
+  venue: "Nature Cell Biology"
+  title: "Mechanical regulation of transcription controls Polycomb-mediated gene silencing during lineage commitment"
+  authors: "Le HQ, Ghatak S, Yeung CYC, Tellkamp F, Günschmann C, Dieterich C, Yeroslaviz A, et al."
+  url: "https://doi.org/10.1038/ncb3387"
+
+- year: 2014
+  venue: "EMBO reports"
+  title: "The RNA-binding protein Arrest (Bruno) regulates alternative splicing to enable myofibril maturation in Drosophila flight muscle"
+  authors: "Spletter ML, Barz C, Yeroslaviz A, Schönbauer C, Ferreira IRS, et al."
+  url: "https://doi.org/10.15252/embr.201439791"
+
+- year: 2014
+  venue: "Nucleic Acids Research"
+  title: "The cytoplasmic poly(A) polymerases GLD-2 and GLD-4 promote general gene expression via distinct mechanisms"
+  authors: "Nousch M, Yeroslaviz A, Habermann B, Eckmann CR"
+  url: "https://doi.org/10.1093/nar/gku838"

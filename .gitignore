@@ -4,3 +4,6 @@
 .Ruserdata
 .DS_Store
 .backup
+
+/.quarto/
+**/*.quarto_ipynb
